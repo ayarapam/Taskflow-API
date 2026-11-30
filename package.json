@@ -4,6 +4,7 @@
   "main": "index.js",
   "scripts": {
     "test": "jest --runInBand",
+    "dev:teste": "node --env-file=.env.test server.js",
     "testv": "jest --runInBand --verbose",
     "dev": "nodemon server.js",
     "start": "node server.js",

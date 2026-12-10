@@ -9,7 +9,7 @@ const authController = {
 
         if (!email || !senha_hash)
             throw criarErro(400, 'Email e senha são obrigatórios');
-        
+
         const usuario = await usuarioModel.buscarPorEmail(email);
 
         if (!usuario)
@@ -17,7 +17,7 @@ const authController = {
 
         if (usuario.senha_hash !== senha_hash)
             throw criarErro(401, 'Credenciais inválidas');
-    
+
 
         const token = jwt.sign(
             { id: usuario.id, nome: usuario.nome },
@@ -25,7 +25,14 @@ const authController = {
             { expiresIn: '8h' }
         );
 
-        res.json({ token, usuario: { id: usuario.id, nome: usuario.nome } });
+        res.json({
+            token,
+            usuario: {
+                id: usuario.id,
+                nome: usuario.nome,
+                email: usuario.email,
+            },
+        });
     },
 };
 
